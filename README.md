@@ -49,8 +49,6 @@ folder's `EXPECTED.md`) for testing the parser and resolver.
 
 ## Team
 
-Add your names and roles here.
-
 ## License
 
 MIT, see [LICENSE](LICENSE).
