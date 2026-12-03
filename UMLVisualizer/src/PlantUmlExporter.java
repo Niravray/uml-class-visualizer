@@ -14,6 +14,11 @@ public class PlantUmlExporter extends Exporter {
     }
 
     @Override
+    public String extension() {
+        return "puml";
+    }
+
+    @Override
     protected void write(File file) throws IOException {
         try (PrintWriter out = new PrintWriter(file, "UTF-8")) {
             out.println("@startuml");

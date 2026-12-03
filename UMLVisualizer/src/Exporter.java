@@ -1,8 +1,9 @@
 import java.io.File;
 import java.io.IOException;
 
-public abstract class Exporter {
+public abstract class Exporter implements DiagramExporter {
 
+    @Override
     public void export(File file) throws UmlException {
         try {
             write(file);

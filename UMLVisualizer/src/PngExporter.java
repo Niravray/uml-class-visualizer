@@ -11,6 +11,11 @@ public class PngExporter extends Exporter {
     }
 
     @Override
+    public String extension() {
+        return "png";
+    }
+
+    @Override
     protected void write(File file) throws IOException {
         ImageIO.write(panel.toImage(), "png", file);
     }

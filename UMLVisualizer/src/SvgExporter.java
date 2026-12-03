@@ -16,6 +16,11 @@ public class SvgExporter extends Exporter {
     }
 
     @Override
+    public String extension() {
+        return "svg";
+    }
+
+    @Override
     protected void write(File file) throws IOException {
         Map<ClassInfo, Rectangle> boxes = panel.getBoxes();
         Rectangle size = panel.diagramSize();

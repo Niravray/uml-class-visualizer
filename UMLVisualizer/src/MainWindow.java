@@ -51,9 +51,9 @@ public class MainWindow extends JFrame {
         JButton svg = button("Save SVG", SOFT);
         JButton uml = button("Save PlantUML", SOFT);
         upload.addActionListener(e -> chooseFiles());
-        png.addActionListener(e -> save(new PngExporter(panel), "png"));
-        svg.addActionListener(e -> save(new SvgExporter(panel), "svg"));
-        uml.addActionListener(e -> save(new PlantUmlExporter(classes, relations), "puml"));
+        png.addActionListener(e -> save(new PngExporter(panel)));
+        svg.addActionListener(e -> save(new SvgExporter(panel)));
+        uml.addActionListener(e -> save(new PlantUmlExporter(classes, relations)));
         svg.setToolTipText("Vector image: stays sharp however far you zoom");
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
@@ -243,7 +243,8 @@ public class MainWindow extends JFrame {
         }
     }
 
-    private void save(Exporter exporter, String extension) {
+    private void save(DiagramExporter exporter) {
+        String extension = exporter.extension();
         if (panel.isEmpty()) {
             showError("Upload some Java files first.");
             return;

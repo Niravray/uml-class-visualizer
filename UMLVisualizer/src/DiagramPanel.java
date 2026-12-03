@@ -143,7 +143,8 @@ public class DiagramPanel extends JPanel {
         selected = c;
         zoom = 1;
         shiftX = getWidth() / 2.0 - box.getCenterX();
-        shiftY = Math.min(getHeight() / 2.0 - box.getCenterY(), 40.0 - box.y);
+        // very tall boxes are shown from the top, others in the middle
+        shiftY = box.height > getHeight() - 80 ? 40.0 - box.y : getHeight() / 2.0 - box.getCenterY();
         zoomListener.run();
         repaint();
     }
