@@ -8,7 +8,7 @@ public class PngExporter extends Exporter {
 
     public PngExporter(DiagramPanel panel) {
         this.panel = panel;
-    }
+    } 
 
     @Override
     public String extension() {
